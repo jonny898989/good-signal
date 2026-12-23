@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jonny898989.github.io/good-signal/sitemap.xml

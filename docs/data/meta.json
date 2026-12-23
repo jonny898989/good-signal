@@ -1,0 +1,42 @@
+{
+ "built_at": "2026-12-23T14:03:41+00:00",
+ "built_ts": 1798034621,
+ "sources": [
+  {
+   "key": "goodnewsnetwork",
+   "name": "Good News Network",
+   "home": "https://www.goodnewsnetwork.org/"
+  },
+  {
+   "key": "reasonstobecheerful",
+   "name": "Reasons to Be Cheerful",
+   "home": "https://reasonstobecheerful.world/"
+  },
+  {
+   "key": "optimistdaily",
+   "name": "The Optimist Daily",
+   "home": "https://www.optimistdaily.com/"
+  },
+  {
+   "key": "upworthy",
+   "name": "Upworthy",
+   "home": "https://www.upworthy.com/"
+  },
+  {
+   "key": "goodgoodgood",
+   "name": "Good Good Good",
+   "home": "https://www.goodgoodgood.co/"
+  }
+ ],
+ "raw_count": 180,
+ "kept_count": 80,
+ "dropped": {
+  "bait": 1,
+  "duplicate": 8
+ },
+ "errors": [],
+ "bounty": {
+  "id": 1627,
+  "url": "https://poidh.xyz/base/bounty/1627"
+ }
+}

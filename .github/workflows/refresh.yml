@@ -1,0 +1,39 @@
+name: refresh feed
+
+on:
+  schedule:
+    # every 3 hours (minute 17 to avoid the top-of-hour rush on GitHub Actions)
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: good-signal-refresh
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild the static site from the RSS feeds
+        run: python build.py
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "good-signal-bot"
+          git config user.email "good-signal-bot@users.noreply.github.com"
+          git add docs imgcache.json
+          if git diff --cached --quiet; then
+            echo "no changes this run"
+          else
+            git commit -m "refresh: $(date -u +%FT%TZ)"
+            git push
+          fi
